@@ -55,11 +55,19 @@ resource "aws_ecs_task_definition" "service" {
 }
 
 resource "aws_ecs_cluster" "myCluster" {
-  name               = "myCluster"
+  name = "myCluster"
+}
+
+# Since AWS provider v4 the capacity providers of a cluster are managed through
+# this separate resource instead of arguments on aws_ecs_cluster.
+resource "aws_ecs_cluster_capacity_providers" "myCluster" {
+  cluster_name       = aws_ecs_cluster.myCluster.name
   capacity_providers = [aws_ecs_capacity_provider.capacity_provider.name]
 
   default_capacity_provider_strategy {
     capacity_provider = aws_ecs_capacity_provider.capacity_provider.name
+    weight            = 1
+    base              = 0
   }
 }
 
@@ -73,4 +81,8 @@ resource "aws_ecs_service" "service" {
     capacity_provider = aws_ecs_capacity_provider.capacity_provider.name
     weight            = 1
   }
+
+  # The capacity provider must be associated with the cluster before a service
+  # can use it.
+  depends_on = [aws_ecs_cluster_capacity_providers.myCluster]
 }
