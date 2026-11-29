@@ -1,0 +1,15 @@
+.git
+.github
+.gitignore
+.venv
+.env
+.env.*
+**/__pycache__
+tests
+*.tf
+*.tftpl
+*.tfstate
+*.tfstate.*
+.terraform
+userdata.sh
+README.md

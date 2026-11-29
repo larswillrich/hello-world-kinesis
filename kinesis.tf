@@ -1,7 +1,7 @@
 resource "aws_kinesis_stream" "test_stream" {
-  name             = "terraform-kinesis-test"
-  shard_count      = 1
-  retention_period = 48
+  name             = var.stream_name
+  shard_count      = var.stream_shard_count
+  retention_period = var.stream_retention_hours
 
   shard_level_metrics = [
     "IncomingBytes",

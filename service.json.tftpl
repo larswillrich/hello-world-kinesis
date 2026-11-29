@@ -1,0 +1,21 @@
+[
+  {
+    "name": "producer",
+    "image": "${image}",
+    "cpu": 1,
+    "memory": 1024,
+    "essential": true,
+    "environment": [
+      { "name": "AWS_REGION", "value": "${region}" },
+      { "name": "KINESIS_STREAM_NAME", "value": "${stream_name}" }
+    ],
+    "logConfiguration": {
+      "logDriver": "awslogs",
+      "options": {
+        "awslogs-group": "${log_group}",
+        "awslogs-region": "${region}",
+        "awslogs-stream-prefix": "producer"
+      }
+    }
+  }
+]
