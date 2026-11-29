@@ -3,12 +3,15 @@ resource "aws_security_group" "allow_ssh" {
   name        = "allow_ssh"
   description = "Allow SSH inbound traffic"
 
-    ingress {
-        description = "SSH"
-        from_port   = 22
-        to_port     = 22
-        protocol    = "tcp"
-        cidr_blocks = ["0.0.0.0/0"]
+    dynamic "ingress" {
+        for_each = length(var.allowed_ssh_cidrs) > 0 ? [1] : []
+        content {
+            description = "SSH"
+            from_port   = 22
+            to_port     = 22
+            protocol    = "tcp"
+            cidr_blocks = var.allowed_ssh_cidrs
+        }
     }
     ingress {
         description = "HTTP"

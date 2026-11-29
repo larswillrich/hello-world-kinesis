@@ -43,6 +43,7 @@ resource "aws_ecs_capacity_provider" "capacity_provider" {
 resource "aws_ecs_task_definition" "service" {
   family                = "service"
   container_definitions = file("./service.json")
+  task_role_arn         = aws_iam_role.ecs-task-role.arn
 }
 
 resource "aws_ecs_cluster" "myCluster" {
