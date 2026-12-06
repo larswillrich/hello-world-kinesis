@@ -1,6 +1,6 @@
 # The original image was python:buster (Debian 10, end of life) and did not
 # install boto3 at all, so the container could not start the producer.
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
